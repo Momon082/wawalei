@@ -15,10 +15,11 @@ Route::middleware('auth')->group(function () {
 
     Route::get('users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
 
-    //student management
+    // Student management - All routes
     Route::get('students', [\App\Http\Controllers\studentmngtController::class, 'index'])->name('student.index');
-    route::get('students/create', [\App\Http\Controllers\studentmngtController::class, 'create'])->name('student.create');
-
-    Route::get('profile', [\App\Http\Controllers\ProfileController::class, 'show'])->name('profile.show');
-    Route::put('profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::get('students/create', [\App\Http\Controllers\studentmngtController::class, 'create'])->name('student.create');
+    Route::post('students', [\App\Http\Controllers\studentmngtController::class, 'store'])->name('student.store');
+    Route::get('students/{student}/edit', [\App\Http\Controllers\studentmngtController::class, 'edit'])->name('student.edit');
+    Route::put('students/{student}', [\App\Http\Controllers\studentmngtController::class, 'update'])->name('student.update');
+    Route::delete('students/{student}', [\App\Http\Controllers\studentmngtController::class, 'destroy'])->name('student.destroy');
 });
